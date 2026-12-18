@@ -1,7 +1,11 @@
 import axios from 'axios';
 
+const defaultBaseUrl = import.meta.env.PROD
+  ? 'https://katabook-backend.onrender.com'
+  : 'http://localhost:8010';
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8010',
+  baseURL: import.meta.env.VITE_API_URL || defaultBaseUrl,
   withCredentials: true,
   headers: {
     'Content-Type': 'application/json',
