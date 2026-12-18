@@ -30,6 +30,7 @@ const rawBaseUrl =
 
 const api = axios.create({
   baseURL: String(rawBaseUrl || '').replace(/\/+$/, ''),
+  withCredentials: false,
   headers: {
     'Content-Type': 'application/json',
   },

@@ -95,19 +95,6 @@ export default function Login() {
             <span>{submitting ? 'Signing in...' : 'Sign In'}</span>
           </button>
         </form>
-
-        <button
-          type="button"
-          onClick={() => {
-            setEmail('sunilthadaka@gmail.com');
-            setPassword('Sunil@7777');
-          }}
-          className="mt-6 w-full text-left rounded-lg bg-white border border-slate-200 p-3 text-xs text-slate-300 hover:text-slate-500 hover:border-slate-300 transition-colors cursor-pointer"
-          title="Click to auto-fill login credentials"
-        >
-          <p className="font-medium mb-0.5">Quick Fill Credentials</p>
-          <p className="font-mono">sunilthadaka@gmail.com · Sunil@7777</p>
-        </button>
       </div>
     </div>
   );
