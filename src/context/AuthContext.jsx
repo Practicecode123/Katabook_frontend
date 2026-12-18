@@ -32,6 +32,9 @@ export function AuthProvider({ children }) {
 
   const login = async (email, password) => {
     const res = await api.post('/api/auth/login', { email, password });
+    if (res.data?.access_token) {
+      sessionStorage.setItem('cd_token', res.data.access_token);
+    }
     setUser(res.data);
     return res.data;
   };
@@ -40,6 +43,7 @@ export function AuthProvider({ children }) {
     try {
       await api.post('/api/auth/logout');
     } finally {
+      sessionStorage.removeItem('cd_token');
       setUser(null);
     }
   };
