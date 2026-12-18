@@ -52,14 +52,14 @@ export default function Dashboard() {
   }, [loadDashboard]);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 sm:space-y-8">
       {/* Overview: Total Clients, Due Clients, Total Due Amount */}
-      <section className="space-y-4">
+      <section className="space-y-3 sm:space-y-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Client Overview</h1>
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900">Client Overview</h1>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
           <SummaryCard
             title="Total Clients"
             value={summary ? summary.total_clients : '—'}
@@ -85,15 +85,15 @@ export default function Dashboard() {
       </section>
 
       {/* Client Management */}
-      <section className="space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <section className="space-y-3 sm:space-y-4">
+        <div className="flex items-center justify-between gap-2">
           <div>
-            <h2 className="text-lg font-bold text-slate-900">All Clients</h2>
+            <h2 className="text-base sm:text-lg font-bold text-slate-900">All Clients</h2>
             <p className="text-xs text-slate-500">{clients.length} record(s)</p>
           </div>
         </div>
 
-        <div className="rounded-xl bg-white border border-slate-200 p-4 flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
+        <div className="rounded-xl bg-white border border-slate-200 p-3 sm:p-4 flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
           <div className="relative flex-1">
             <Search className="h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
@@ -101,35 +101,38 @@ export default function Dashboard() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search client name, company, phone, ID..."
-              className="w-full rounded-lg border border-slate-300 pl-9 pr-3 py-2 text-sm focus:border-blue-600 focus:outline-none"
+              className="w-full min-h-[42px] rounded-lg border border-slate-300 pl-9 pr-3 py-2 text-sm focus:border-blue-600 focus:outline-none"
             />
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            {FILTER_TABS.map((tab) => (
-              <button
-                key={tab.key}
-                type="button"
-                onClick={() => setStatus(tab.key)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
-                  status === tab.key
-                    ? 'bg-slate-900 text-white'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2">
+            <div className="grid grid-cols-4 sm:flex gap-1.5 sm:gap-2">
+              {FILTER_TABS.map((tab) => (
+                <button
+                  key={tab.key}
+                  type="button"
+                  onClick={() => setStatus(tab.key)}
+                  className={`min-h-[38px] rounded-lg px-2 sm:px-3 py-1.5 text-xs font-medium text-center transition-colors truncate ${
+                    status === tab.key
+                      ? 'bg-slate-900 text-white'
+                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
 
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value)}
-              className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium bg-white text-slate-700 focus:outline-none"
+              aria-label="Sort clients"
+              className="w-full sm:w-auto min-h-[38px] rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium bg-white text-slate-700 focus:outline-none"
             >
-              <option value="newest">Newest</option>
-              <option value="highest_outstanding">Highest Pending</option>
-              <option value="most_overdue">Most Overdue</option>
-              <option value="name">Name (A–Z)</option>
+              <option value="newest">Sort: Newest</option>
+              <option value="highest_outstanding">Sort: Highest Pending</option>
+              <option value="most_overdue">Sort: Most Overdue</option>
+              <option value="name">Sort: Name (A–Z)</option>
             </select>
           </div>
         </div>
@@ -146,7 +149,7 @@ export default function Dashboard() {
             <span>Loading clients...</span>
           </div>
         ) : clients.length === 0 ? (
-          <div className="rounded-xl bg-white border border-dashed border-slate-300 p-10 text-center">
+          <div className="rounded-xl bg-white border border-dashed border-slate-300 p-8 sm:p-10 text-center">
             <Users className="h-10 w-10 text-slate-300 mx-auto mb-3" />
             <h3 className="text-base font-semibold text-slate-900">No clients found</h3>
             <p className="text-sm text-slate-500 mt-1">
@@ -156,13 +159,13 @@ export default function Dashboard() {
             </p>
             <Link
               to="/clients/new"
-              className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800"
+              className="mt-4 inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-4 min-h-[42px] text-sm font-semibold text-white hover:bg-slate-800"
             >
               <Plus className="h-4 w-4" /> Create Client
             </Link>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
             {clients.map((client) => (
               <ClientCard key={client.id} client={client} />
             ))}

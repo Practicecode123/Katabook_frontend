@@ -9,19 +9,21 @@ export default function ClientCard({ client }) {
   return (
     <Link
       to={`/clients/${client.client_code}`}
-      className="group block rounded-xl bg-white border border-slate-200 p-5 shadow-xs hover:border-slate-400 hover:shadow-md transition-all"
+      className="group block rounded-xl bg-white border border-slate-200 p-4 sm:p-5 shadow-xs hover:border-slate-400 hover:shadow-md active:scale-[0.99] transition-all"
     >
-      <div className="flex items-start justify-between gap-2">
-        <div className="min-w-0">
+      <div className="flex items-start justify-between gap-2.5">
+        <div className="min-w-0 flex-1">
           <h3 className="text-base font-semibold text-slate-900 truncate group-hover:text-blue-700">
             {displayTitle}
           </h3>
-          <p className="mt-0.5 text-xs font-mono text-slate-500">
+          <p className="mt-0.5 text-xs font-mono text-slate-500 truncate">
             {client.client_code}
             {client.company ? ` · ${client.name}` : ` · ${client.phone}`}
           </p>
         </div>
-        <StatusBadge status={client.status} />
+        <div className="shrink-0">
+          <StatusBadge status={client.status} />
+        </div>
       </div>
 
       <div className="mt-4 pt-3 border-t border-slate-100 grid grid-cols-2 gap-3">

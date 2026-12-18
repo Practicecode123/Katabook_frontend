@@ -30,8 +30,8 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-100 flex items-center justify-center p-4">
-      <div className="w-full max-w-md rounded-2xl bg-white border border-slate-200 shadow-sm p-8">
+    <div className="min-h-screen bg-slate-100 flex items-center justify-center p-3 sm:p-4">
+      <div className="w-full max-w-md rounded-2xl bg-white border border-slate-200 shadow-sm p-5 sm:p-8">
         <div className="flex items-center gap-3 mb-6">
           <div className="h-11 w-11 rounded-xl bg-slate-900 text-white flex items-center justify-center">
             <BookOpen className="h-6 w-6" />
@@ -89,7 +89,7 @@ export default function Login() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full flex items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-50"
+            className="w-full min-h-[44px] flex items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-50"
           >
             {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
             <span>{submitting ? 'Signing in...' : 'Sign In'}</span>

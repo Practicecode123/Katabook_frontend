@@ -297,21 +297,21 @@ export default function ClientProfile() {
           <h1 className="mt-1 text-2xl font-bold text-slate-900">{displayName}</h1>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={openCreateDue}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-sm font-semibold text-white hover:bg-slate-800"
+            className="col-span-2 sm:col-span-1 min-h-[42px] inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-sm font-semibold text-white hover:bg-slate-800 active:scale-[0.98]"
           >
-            <Plus className="h-4 w-4" /> Create New Due
+            <Plus className="h-4 w-4 shrink-0" /> Create New Due
           </button>
           <button
             type="button"
             disabled={openDues.length === 0}
             onClick={() => openCreatePayment()}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-40"
+            className="min-h-[42px] inline-flex items-center justify-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-40 active:scale-[0.98]"
           >
-            <Plus className="h-4 w-4" /> Record Payment
+            <Plus className="h-4 w-4 shrink-0" /> Record Payment
           </button>
           {Number(client.outstanding) > 0 && (
             <button
@@ -325,17 +325,17 @@ export default function ClientProfile() {
                   danger: false,
                 })
               }
-              className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-700 hover:bg-emerald-100"
+              className="min-h-[42px] inline-flex items-center justify-center gap-1.5 rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-700 hover:bg-emerald-100 active:scale-[0.98]"
             >
-              <CheckCheck className="h-4 w-4" /> Clear All
+              <CheckCheck className="h-4 w-4 shrink-0" /> Clear All
             </button>
           )}
           <button
             type="button"
             onClick={openEditClient}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+            className="min-h-[42px] inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 active:scale-[0.98]"
           >
-            <Edit2 className="h-4 w-4" /> Edit
+            <Edit2 className="h-4 w-4 shrink-0" /> Edit
           </button>
           <button
             type="button"
@@ -348,9 +348,9 @@ export default function ClientProfile() {
                 danger: true,
               })
             }
-            className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-white px-3 py-2 text-sm font-medium text-red-600 hover:bg-red-50"
+            className="min-h-[42px] inline-flex items-center justify-center gap-1.5 rounded-lg border border-red-200 bg-white px-3 py-2 text-sm font-medium text-red-600 hover:bg-red-50 active:scale-[0.98]"
           >
-            <Trash2 className="h-4 w-4" /> Delete
+            <Trash2 className="h-4 w-4 shrink-0" /> Delete
           </button>
         </div>
       </div>
@@ -448,8 +448,8 @@ export default function ClientProfile() {
                     {due.note && <p className="mt-1 text-xs text-slate-600">Note: {due.note}</p>}
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-4">
-                    <div className="grid grid-cols-3 gap-4 text-right text-xs">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+                    <div className="grid grid-cols-3 gap-2 sm:gap-4 rounded-lg bg-slate-50 sm:bg-transparent p-2.5 sm:p-0 text-left sm:text-right text-xs">
                       <div>
                         <p className="text-slate-500">Bill amount</p>
                         <p className="font-semibold text-slate-900">{formatINR(due.due_amount)}</p>
@@ -464,12 +464,12 @@ export default function ClientProfile() {
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center justify-end gap-2">
                       {Number(due.balance) > 0 && (
                         <button
                           type="button"
                           onClick={() => openCreatePayment(due)}
-                          className="rounded-md bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-xs font-medium text-emerald-700 hover:bg-emerald-100"
+                          className="flex-1 sm:flex-none min-h-[38px] rounded-md bg-emerald-50 border border-emerald-200 px-3 py-1.5 text-xs font-medium text-emerald-700 hover:bg-emerald-100"
                         >
                           + Pay
                         </button>
@@ -477,9 +477,10 @@ export default function ClientProfile() {
                       <button
                         type="button"
                         onClick={() => openEditDue(due)}
-                        className="rounded-md border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-100"
+                        aria-label="Edit due"
+                        className="min-h-[38px] min-w-[38px] inline-flex items-center justify-center rounded-md border border-slate-200 p-2 text-slate-600 hover:bg-slate-100"
                       >
-                        <Edit2 className="h-3.5 w-3.5" />
+                        <Edit2 className="h-4 w-4" />
                       </button>
                       <button
                         type="button"
@@ -493,9 +494,10 @@ export default function ClientProfile() {
                             danger: true,
                           })
                         }
-                        className="rounded-md border border-red-200 p-1.5 text-red-600 hover:bg-red-50"
+                        aria-label="Delete due"
+                        className="min-h-[38px] min-w-[38px] inline-flex items-center justify-center rounded-md border border-red-200 p-2 text-red-600 hover:bg-red-50"
                       >
-                        <Trash2 className="h-3.5 w-3.5" />
+                        <Trash2 className="h-4 w-4" />
                       </button>
                     </div>
                   </div>
@@ -644,18 +646,18 @@ export default function ClientProfile() {
                 placeholder="Notes (Optional)"
                 className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
               />
-              <div className="flex justify-end gap-2 pt-2">
+              <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setEditClientOpen(false)}
-                  className="rounded-lg border border-slate-300 px-4 py-2 text-sm"
+                  className="w-full sm:w-auto min-h-[42px] rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={actionLoading}
-                  className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white"
+                  className="w-full sm:w-auto min-h-[42px] rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white"
                 >
                   Save Changes
                 </button>
@@ -752,18 +754,18 @@ export default function ClientProfile() {
                   className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 />
               </div>
-              <div className="flex justify-end gap-2 pt-2">
+              <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setDueModal(null)}
-                  className="rounded-lg border border-slate-300 px-4 py-2 text-sm"
+                  className="w-full sm:w-auto min-h-[42px] rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={actionLoading}
-                  className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white"
+                  className="w-full sm:w-auto min-h-[42px] rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white"
                 >
                   Save Due
                 </button>
@@ -881,18 +883,18 @@ export default function ClientProfile() {
                   className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 />
               </div>
-              <div className="flex justify-end gap-2 pt-2">
+              <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setPaymentModal(null)}
-                  className="rounded-lg border border-slate-300 px-4 py-2 text-sm"
+                  className="w-full sm:w-auto min-h-[42px] rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={actionLoading}
-                  className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white"
+                  className="w-full sm:w-auto min-h-[42px] rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white"
                 >
                   Save Payment
                 </button>
