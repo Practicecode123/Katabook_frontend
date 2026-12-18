@@ -37,7 +37,6 @@ export default function ClientProfile() {
   const [dueModal, setDueModal] = useState(null);
   const [dueForm, setDueForm] = useState({
     purpose: '',
-    description: '',
     due_date: todayISO(),
     due_time: nowTimeHHMM(),
     due_amount: '',
@@ -127,7 +126,6 @@ export default function ClientProfile() {
   const openCreateDue = () => {
     setDueForm({
       purpose: '',
-      description: '',
       due_date: todayISO(),
       due_time: nowTimeHHMM(),
       due_amount: '',
@@ -139,11 +137,10 @@ export default function ClientProfile() {
   const openEditDue = (due) => {
     setDueForm({
       purpose: due.purpose,
-      description: due.description || '',
       due_date: due.due_date,
       due_time: (due.due_time || '12:00:00').slice(0, 5),
       due_amount: due.due_amount,
-      note: due.note || '',
+      note: due.note || due.description || '',
     });
     setDueModal({ mode: 'edit', due });
   };
@@ -156,7 +153,6 @@ export default function ClientProfile() {
         await api.post('/api/dues', {
           client_id: client.id,
           purpose: dueForm.purpose,
-          description: dueForm.description,
           bill_date: dueForm.due_date,
           due_date: dueForm.due_date,
           due_time: `${dueForm.due_time}:00`,
@@ -167,7 +163,6 @@ export default function ClientProfile() {
       } else {
         await api.put(`/api/dues/${dueModal.due.id}`, {
           purpose: dueForm.purpose,
-          description: dueForm.description,
           due_date: dueForm.due_date,
           due_time: `${dueForm.due_time}:00`,
           due_amount: Number(dueForm.due_amount),
@@ -672,20 +667,7 @@ export default function ClientProfile() {
                   value={dueForm.purpose}
                   onChange={(e) => setDueForm({ ...dueForm, purpose: e.target.value })}
                   placeholder="e.g. Website Development, Hosting Renewal"
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">
-                  Reason *
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={dueForm.description}
-                  onChange={(e) => setDueForm({ ...dueForm, description: e.target.value })}
-                  placeholder="Reason for payment"
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full min-h-[42px] rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
@@ -698,7 +680,7 @@ export default function ClientProfile() {
                     required
                     value={dueForm.due_date}
                     onChange={(e) => setDueForm({ ...dueForm, due_date: e.target.value })}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                    className="w-full min-h-[42px] rounded-lg border border-slate-300 px-3 py-2 text-sm"
                   />
                 </div>
                 <div>
@@ -710,7 +692,7 @@ export default function ClientProfile() {
                     required
                     value={dueForm.due_time}
                     onChange={(e) => setDueForm({ ...dueForm, due_time: e.target.value })}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                    className="w-full min-h-[42px] rounded-lg border border-slate-300 px-3 py-2 text-sm"
                   />
                 </div>
               </div>
@@ -725,20 +707,20 @@ export default function ClientProfile() {
                   required
                   value={dueForm.due_amount}
                   onChange={(e) => setDueForm({ ...dueForm, due_amount: e.target.value })}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full min-h-[42px] rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 />
               </div>
               <div>
                 <label className="block text-xs font-medium text-slate-600 mb-1">
-                  Notes *
+                  Note *
                 </label>
-                <input
-                  type="text"
+                <textarea
+                  rows={4}
                   required
                   value={dueForm.note}
                   onChange={(e) => setDueForm({ ...dueForm, note: e.target.value })}
-                  placeholder="Additional information"
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  placeholder="Write detailed note or reason for this due..."
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm resize-y"
                 />
               </div>
               <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 pt-2">
