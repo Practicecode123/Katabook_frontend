@@ -28,7 +28,6 @@ export default function ClientProfile() {
   const [editClientOpen, setEditClientOpen] = useState(false);
   const [clientForm, setClientForm] = useState({
     name: '',
-    company: '',
     phone: '',
     email: '',
     address: '',
@@ -97,12 +96,11 @@ export default function ClientProfile() {
 
   const { client, dues, payments } = profile;
   const openDues = dues.filter((d) => Number(d.balance) > 0);
-  const displayName = client.company || client.name;
+  const displayName = client.name;
 
   const openEditClient = () => {
     setClientForm({
       name: client.name,
-      company: client.company || '',
       phone: client.phone,
       email: client.email || '',
       address: client.address || '',
@@ -375,10 +373,6 @@ export default function ClientProfile() {
               <dd className="font-medium text-slate-900 text-right">{client.email || '—'}</dd>
             </div>
             <div className="px-5 py-2.5 flex justify-between gap-4">
-              <dt className="text-slate-500">Company</dt>
-              <dd className="font-medium text-slate-900 text-right">{client.company || '—'}</dd>
-            </div>
-            <div className="px-5 py-2.5 flex justify-between gap-4">
               <dt className="text-slate-500">Created date</dt>
               <dd className="font-medium text-slate-900 text-right">{formatDate(client.created_at)}</dd>
             </div>
@@ -614,30 +608,23 @@ export default function ClientProfile() {
                 required
                 value={clientForm.name}
                 onChange={(e) => setClientForm({ ...clientForm, name: e.target.value })}
-                placeholder="Contact Person Name *"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                placeholder="Client Name *"
+                className="w-full min-h-[42px] rounded-lg border border-slate-300 px-3 py-2 text-sm"
               />
               <input
-                type="text"
-                value={clientForm.company}
-                onChange={(e) => setClientForm({ ...clientForm, company: e.target.value })}
-                placeholder="Company (Optional)"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-              />
-              <input
-                type="text"
+                type="tel"
                 required
                 value={clientForm.phone}
                 onChange={(e) => setClientForm({ ...clientForm, phone: e.target.value })}
                 placeholder="Phone *"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="w-full min-h-[42px] rounded-lg border border-slate-300 px-3 py-2 text-sm"
               />
               <input
                 type="email"
                 value={clientForm.email}
                 onChange={(e) => setClientForm({ ...clientForm, email: e.target.value })}
                 placeholder="Email (Optional)"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="w-full min-h-[42px] rounded-lg border border-slate-300 px-3 py-2 text-sm"
               />
               <textarea
                 rows={2}

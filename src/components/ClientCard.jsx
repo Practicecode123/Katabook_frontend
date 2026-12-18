@@ -4,8 +4,6 @@ import StatusBadge from './StatusBadge';
 import { formatINR } from '../utils/format';
 
 export default function ClientCard({ client }) {
-  const displayTitle = client.company || client.name;
-
   return (
     <Link
       to={`/clients/${client.client_code}`}
@@ -14,11 +12,10 @@ export default function ClientCard({ client }) {
       <div className="flex items-start justify-between gap-2.5">
         <div className="min-w-0 flex-1">
           <h3 className="text-base font-semibold text-slate-900 truncate group-hover:text-blue-700">
-            {displayTitle}
+            {client.name}
           </h3>
           <p className="mt-0.5 text-xs font-mono text-slate-500 truncate">
-            {client.client_code}
-            {client.company ? ` · ${client.name}` : ` · ${client.phone}`}
+            {client.client_code} · {client.phone}
           </p>
         </div>
         <div className="shrink-0">
