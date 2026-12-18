@@ -23,7 +23,7 @@ export default function AppLayout() {
               <span className="text-base sm:text-lg font-bold tracking-tight text-slate-900 block leading-none truncate">
                 ClientDeck
               </span>
-              <span className="hidden sm:block text-[11px] text-slate-500 mt-0.5">
+              <span className="hidden md:block text-[11px] text-slate-500 mt-0.5">
                 Workspace · Client Management
               </span>
             </div>
