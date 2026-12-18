@@ -32,7 +32,7 @@ export default function AppLayout() {
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <Link
               to="/clients/new"
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-3 sm:px-4 min-h-[40px] text-xs sm:text-sm font-semibold text-white hover:bg-slate-800 active:scale-[0.98] transition-all"
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-3 sm:px-4 min-h-[40px] text-xs sm:text-sm font-semibold text-white hover:bg-slate-800 active:scale-[0.98] transition-all whitespace-nowrap"
             >
               <Plus className="h-4 w-4 shrink-0" />
               <span>Create Client</span>
