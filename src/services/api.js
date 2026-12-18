@@ -23,11 +23,13 @@ export function registerUnauthorizedHandler(handler) {
   unauthorizedHandler = handler;
 }
 
+const rawBaseUrl =
+  import.meta.env.VITE_API_URL !== undefined
+    ? import.meta.env.VITE_API_URL
+    : defaultBaseUrl;
+
 const api = axios.create({
-  baseURL:
-    import.meta.env.VITE_API_URL !== undefined
-      ? import.meta.env.VITE_API_URL
-      : defaultBaseUrl,
+  baseURL: String(rawBaseUrl || '').replace(/\/+$/, ''),
   headers: {
     'Content-Type': 'application/json',
   },
