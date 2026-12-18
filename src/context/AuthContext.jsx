@@ -1,10 +1,15 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import api from '../services/api';
+import api, {
+  getAuthToken,
+  registerUnauthorizedHandler,
+  setAuthToken,
+} from '../services/api';
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
+  const [token, setToken] = useState(() => getAuthToken());
   const [loading, setLoading] = useState(true);
   const [toast, setToast] = useState(null);
 
@@ -15,8 +20,17 @@ export function AuthProvider({ children }) {
     }, 3500);
   }, []);
 
+  useEffect(() => {
+    registerUnauthorizedHandler(() => {
+      setToken(null);
+      setUser(null);
+    });
+  }, []);
+
   const refreshUser = useCallback(async () => {
-    if (!localStorage.getItem('cd_token')) {
+    const currentToken = getAuthToken();
+    if (!currentToken) {
+      setToken(null);
       setUser(null);
       setLoading(false);
       return;
@@ -25,7 +39,8 @@ export function AuthProvider({ children }) {
       const res = await api.get('/api/auth/me');
       setUser(res.data);
     } catch {
-      localStorage.removeItem('cd_token');
+      setAuthToken(null);
+      setToken(null);
       setUser(null);
     } finally {
       setLoading(false);
@@ -38,24 +53,32 @@ export function AuthProvider({ children }) {
 
   const login = async (email, password) => {
     const res = await api.post('/api/auth/login', { email, password });
-    if (res.data?.access_token) {
-      localStorage.setItem('cd_token', res.data.access_token);
+    const accessToken = res.data?.access_token;
+    if (accessToken) {
+      setAuthToken(accessToken);
+      setToken(accessToken);
     }
-    setUser(res.data);
-    return res.data;
+    const loggedInUser = res.data?.user || res.data;
+    setUser(loggedInUser);
+    return loggedInUser;
   };
 
   const logout = async () => {
     try {
-      await api.post('/api/auth/logout');
+      if (getAuthToken()) {
+        await api.post('/api/auth/logout');
+      }
+    } catch {
+      // Ignore logout network errors; always clear local token
     } finally {
-      localStorage.removeItem('cd_token');
+      setAuthToken(null);
+      setToken(null);
       setUser(null);
     }
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout, refreshUser, showToast }}>
+    <AuthContext.Provider value={{ user, token, loading, login, logout, refreshUser, showToast }}>
       {children}
       {toast && (
         <div className="fixed bottom-5 right-5 z-50 max-w-sm">
