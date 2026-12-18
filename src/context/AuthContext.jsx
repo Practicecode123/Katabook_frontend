@@ -16,10 +16,16 @@ export function AuthProvider({ children }) {
   }, []);
 
   const refreshUser = useCallback(async () => {
+    if (!localStorage.getItem('cd_token')) {
+      setUser(null);
+      setLoading(false);
+      return;
+    }
     try {
       const res = await api.get('/api/auth/me');
       setUser(res.data);
     } catch {
+      localStorage.removeItem('cd_token');
       setUser(null);
     } finally {
       setLoading(false);
@@ -33,7 +39,7 @@ export function AuthProvider({ children }) {
   const login = async (email, password) => {
     const res = await api.post('/api/auth/login', { email, password });
     if (res.data?.access_token) {
-      sessionStorage.setItem('cd_token', res.data.access_token);
+      localStorage.setItem('cd_token', res.data.access_token);
     }
     setUser(res.data);
     return res.data;
@@ -43,7 +49,7 @@ export function AuthProvider({ children }) {
     try {
       await api.post('/api/auth/logout');
     } finally {
-      sessionStorage.removeItem('cd_token');
+      localStorage.removeItem('cd_token');
       setUser(null);
     }
   };
